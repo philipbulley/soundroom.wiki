@@ -68,16 +68,11 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 
 * Vetos a track on a playlist
 
-**server.user.enter** :grey_question:
+**user.enter** :grey_question:
 
 * Emitted when a user has entered the app
 
-**server.user.exit** :grey_question:
-
-* Emitted when a user has _explicitly_ left the app
-* _Do we also need to somehow timeout a user? Via ping? Existence of socket connection?_
-
-**server.volume**
+**system.volume**
 
 * Allows client to control the output volume (See [#5](https://github.com/milkisevil/spotidrop/issues/5))
 
@@ -101,11 +96,11 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 
 * :bulb: _We could send out super-lightweight deltas to update client state, but currently thinking we go with an approach where playlist ordering is explicit to avoid any concurrency/race condition style issues._
 
-**server.user.onChange**
+**user.onChange**
 
 * When a user enters or exits the app.
 * Payload: Array of `User` objects (without any private tokens, etc). Client can diff the before/after to determine user enter/exit.
 
-**server.onVolume**
+**system.onVolume**
 
 * When the output volume of the server has been set/changed (See [#5](https://github.com/milkisevil/spotidrop/issues/5))
