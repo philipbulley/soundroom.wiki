@@ -30,10 +30,6 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 
 ## /api/playlists/:playlistId/tracks
 
-**GET** (unimplemented)
-
-* Get an individual track in the context of the playlist including it's upvotes
-
 **POST**
 
 * Add a track to a playlist using the track's foreign ID (body contains provider and foreignId)
