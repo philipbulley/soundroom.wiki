@@ -46,12 +46,6 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 
 * Gets the results of a search based on the `terms`
 
-## /api/auth/:provider?redirect=:url
-
-**GET**
-
-* Authenticate user with oauth provider and redirect to url
-
 ## /api/users
 
 **GET**
@@ -63,6 +57,12 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 **GET**
 
 * Get user information for authenticated user
+
+## /auth/:provider?redirect=:url
+
+**GET**
+
+* Authenticate user with oauth provider and redirect to url
 
 
 # Web Socket Event Overview
