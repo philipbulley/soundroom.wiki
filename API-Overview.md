@@ -58,11 +58,6 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 
 * Get user information for authenticated user
 
-## /api/me?action=logout
-
-**GET**
-
-* Terminate the current passport session
 
 ## /auth/:provider?redirect=:url
 
@@ -70,6 +65,7 @@ It is tempting to just abandon REST and do everything via web sockets as we're p
 
 * Authenticate user with oauth provider and redirect to url
 
+_Note: There is no logout required on the API, as API access is stateless_
 
 # Web Socket Event Overview
 
