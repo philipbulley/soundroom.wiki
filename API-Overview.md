@@ -116,7 +116,7 @@ _Note: There is no logout required on the API, as API access is stateless_
 **playlist.track.progress**
 
 * Emitted as a track progresses
-* Payload: `{trackId, currentTime, duration, progress}`
+* Payload: `{playlistId, trackId, currentTime, duration, progress}`
 
 **playlist.end**
 
