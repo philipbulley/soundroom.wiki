@@ -74,10 +74,12 @@ _Note: There is no logout required on the API, as API access is stateless_
 **playlist.play**
 
 * Starts playback of a playlist referenced by it's ID
+* Payload: `playlistId`
 
 **playlist.pause**
 
 * Pauses playback of a playlist referenced by it's ID
+* Payload: `playlistId`
 
 **playlist.track.upvote**
 
@@ -100,28 +102,55 @@ _Note: There is no logout required on the API, as API access is stateless_
 
 **playlist.play**
 
-* When a playlist begins playback (ie. resumed or started)
-* Payload: `playlistId`
+* When a **playlist** resumes playback
+* Payload: 
+
+        {
+          playlistId, 
+          playlistTrackId, 
+          trackId
+        }
 
 **playlist.pause**
 
 * When the playlist is paused
-* Payload: `playlistId`
+* Payload: 
+
+        {
+          playlistId, 
+          playlistTrackId, 
+          trackId
+        }
 
 **playlist.track.start**
 
-* When a track begins playback
-* Payload: Fully formed `Track` object
+* When a **track** begins playback from the start
+* Payload: 
+
+        {
+          playlistId, 
+          playlistTrackId, 
+          trackId
+        }
 
 **playlist.track.progress**
 
 * Emitted as a track progresses
-* Payload: `{playlistId, playlistTrackId, trackId, currentTime, duration, progress}`
+* Payload: 
+
+        {
+          playlistId, 
+          playlistTrackId, 
+          trackId,
+          currentTime,
+          duration,
+          progress
+        }        
 
 **playlist.end**
 
 * Emitted when a playlist ends
-* Payload: playlistId
+* Payload: `playlistId`
 
 **playlist.tracks.change** (unimplemented)
 
