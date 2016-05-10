@@ -155,7 +155,15 @@ _Note: There is no logout required on the API, as API access is stateless_
 **playlist.tracks.change** (unimplemented)
 
 * When the playlist order has been altered due to an upvote, completion, veto, adding or removing a track
-* Payload: Object containing a top-level reason for update (ie. 'completion', 'upvote', etc) and ID of the track concerned. Also array of track IDs + upvotes (not full track objects), client can use this to re-order existing playlist. If client requires any `Track` objects not already in memory (previously from GET playlist), it can request individual `Track` objects.
+* Payload:
+
+        {
+          action,           // {string}            A string describing reason for update: complete|upVote|add|remove
+          playlistTrack,    // {PlaylistTrack[]}   The PlaylistTrack the action has been performed upon
+          playlistTrackIds  // {string[]}          Array of IDs in the correctly sorted order
+        }
+
+    Client can use `playlistTrackIds` to re-order/add to/remove from existing playlist.
 
 * :bulb: _We could send out super-lightweight deltas to update client state, but currently thinking we go with an approach where playlist ordering is explicit to avoid any concurrency/race condition style issues._
 
