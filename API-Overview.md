@@ -158,7 +158,8 @@ _Note: There is no logout required on the API, as API access is stateless_
 * Payload:
 
         {
-          action,           // {string}            A string describing reason for update: complete|upVote|add|remove
+          action,           // {string}            A string describing reason for update: complete|upVote|veto|add|remove
+          playlistId,       // {string}            The ID of the affected playlist
           playlistTrack,    // {PlaylistTrack[]}   The PlaylistTrack the action has been performed upon
           playlistTrackIds  // {string[]}          Array of IDs in the correctly sorted order
         }
@@ -176,12 +177,12 @@ _Note: There is no logout required on the API, as API access is stateless_
 
 * When the output volume of the server has been set/changed (See [#5](https://github.com/milkisevil/spotidrop/issues/5))
 
-**playlist.track.upvote**
+**~~playlist.track.upvote~~** (deprecated in favour of playlist.tracks.change)
 
 * When a track is upvoted
 * Payload: `track` object, `user` object
 
-**playlist.track.veto** (unimplemented)
+**~~playlist.track.veto~~** (deprecated in favour of playlist.tracks.change)
 
 * When a track is vetoed
 * Payload: `track` object, `user` object
